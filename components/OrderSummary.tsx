@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Product } from './ProductCard';
+import { Product, ProductIllustration } from './ProductCard';
 
 interface OrderSummaryProps {
   products: Product[];
@@ -21,13 +21,14 @@ export default function OrderSummary({
   const selectedItems = products.filter((p) => p.qty > 0);
   const subtotal = selectedItems.reduce((sum, item) => sum + item.price * item.qty, 0);
 
-  // Conditional Logic: ยอดรวม >= 500 บาท ลด 10%
+  // Conditional Logic 1: ยอดรวมตั้งแต่ 500 บาทขึ้นไป ลด 10%
   const hasDiscount = subtotal >= 500;
   const discount = hasDiscount ? Math.round(subtotal * 0.1) : 0;
 
-  // Conditional Logic: จัดส่ง +50 บาท / รับที่จุดจำหน่าย 0 บาท
+  // Conditional Logic 2: วิธีรับสินค้า (จัดส่ง +50 บาท / รับที่จุดจำหน่าย 0 บาท)
   const shippingFee = deliveryMethod === 'delivery' ? 50 : 0;
 
+  // คำนวณยอดสุทธิ, มัดจำ 50% และยอดคงเหลือ
   const netTotal = subtotal - discount + shippingFee;
   const deposit = Math.round(netTotal * 0.5);
   const balance = netTotal - deposit;
@@ -35,11 +36,11 @@ export default function OrderSummary({
   return (
     <div className="screen-scroll">
       <div className="app-bar">
-        <button className="icon-btn" onClick={onBack}>
+        <button className="icon-btn" onClick={onBack} aria-label="ย้อนกลับ">
           ←
         </button>
         <span>สรุปยอดคำสั่งซื้อ</span>
-        <button className="icon-btn" onClick={onHome}>
+        <button className="icon-btn" onClick={onHome} aria-label="กลับหน้าหลัก">
           🏠
         </button>
       </div>
@@ -49,7 +50,9 @@ export default function OrderSummary({
         {selectedItems.map((item) => (
           <div key={item.id} className="summary-row-item">
             <div className="summary-item-left">
-              <img src={item.image} alt={item.name} />
+              <div className="summary-thumb-small">
+                <ProductIllustration id={item.id} />
+              </div>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '15px' }}>{item.name}</div>
                 <div style={{ fontSize: '13px', color: '#6b7280' }}>
@@ -105,7 +108,7 @@ export default function OrderSummary({
         <span style={{ fontSize: '22px' }}>🏷️</span>
         <span>
           {hasDiscount
-            ? 'รับส่วนลด 10% เมื่อยอดรวมตั้งแต่ 500 บาทขึ้นไป'
+            ? 'รับส่วนลด 10% เมื่อยอดรวมตั้งแต่ 500 บาทขึ้นไป (ใช้สิทธิ์แล้ว)'
             : `สั่งซื้อเพิ่มอีก ${(500 - subtotal).toLocaleString()} บาท เพื่อรับส่วนลด 10%`}
         </span>
       </div>
