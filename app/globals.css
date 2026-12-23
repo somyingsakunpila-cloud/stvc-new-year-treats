@@ -1,19 +1,461 @@
 @import url('https://googleapis.com');
-@import "tailwindcss";
 
 * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
   font-family: 'Prompt', sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   background-color: #e5e7eb;
-  margin: 0;
-  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
 }
 
-/* ซ่อนลูกศรขึ้นลงในช่อง input number */
-input[type='number']::-webkit-inner-spin-button,
-input[type='number']::-webkit-outer-spin-button {
+/* เฟรมมือถือ 390x844 px และยืดหยุ่นอัตโนมัติบนหน้าจอมือถือจริง */
+.phone-frame {
+  width: 100%;
+  max-width: 390px;
+  height: 844px;
+  max-height: 95vh;
+  background-color: #FFFDF9;
+  border-radius: 42px;
+  border: 10px solid #1f2937;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ปรับให้เต็มจออัตโนมัติเมื่อเปิดบนมือถือขนาดเล็ก */
+@media (max-width: 440px) {
+  body {
+    padding: 0;
+    background-color: #FFFDF9;
+  }
+  .phone-frame {
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+/* Status Bar */
+.status-bar {
+  height: 36px;
+  padding: 10px 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+  flex-shrink: 0;
+}
+.status-bar.red {
+  background-color: #C8102E;
+  color: #ffffff;
+}
+
+.screen-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+/* ================= หน้า 1: ORDER FORM ================= */
+.s1-header {
+  text-align: center;
+  padding: 14px 20px 8px;
+  position: relative;
+  background: radial-gradient(circle at top, #FFF3E0 0%, #FFFDF9 75%);
+}
+.s1-title {
+  color: #C8102E;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.s1-sub {
+  font-size: 12px;
+  color: #374151;
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.red-banner {
+  background-color: #C8102E;
+  color: #ffffff;
+  margin: 8px 20px 12px;
+  padding: 11px 16px;
+  border-radius: 16px;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(200, 16, 46, 0.25);
+}
+
+.product-list {
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f3f4f6;
+}
+.product-thumb {
+  width: 82px;
+  height: 82px;
+  border-radius: 14px;
+  object-fit: cover;
+  background-color: #FFF5F5;
+  flex-shrink: 0;
+}
+.product-details {
+  flex: 1;
+}
+.product-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+.product-price {
+  font-size: 13px;
+  color: #4b5563;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.qty-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: none;
+  background-color: #C8102E;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qty-btn:active {
+  transform: scale(0.92);
+}
+.qty-input {
+  width: 38px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+.qty-input::-webkit-inner-spin-button,
+.qty-input::-webkit-outer-spin-button {
   -webkit-appearance: none;
   margin: 0;
+}
+
+/* วิธีรับสินค้า */
+.delivery-section {
+  padding: 18px 20px 10px;
+}
+.delivery-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.delivery-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 2px;
+}
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1f2937;
+  cursor: pointer;
+}
+.radio-option input[type="radio"] {
+  accent-color: #C8102E;
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+/* ================= หน้า 2: SUMMARY ================= */
+.app-bar {
+  background-color: #C8102E;
+  color: #ffffff;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 700;
+}
+.icon-btn {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 4px;
+}
+.garland-strip {
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    #1b5e20 0px, #1b5e20 14px,
+    #c8102e 14px, #c8102e 20px,
+    #2e7d32 20px, #2e7d32 34px,
+    #fbc02d 34px, #fbc02d 40px
+  );
+  border-bottom: 2px dashed #fde047;
+}
+
+.summary-items-wrap {
+  padding: 16px 20px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.summary-row-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #f3f4f6;
+}
+.summary-item-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.summary-item-left img {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.calc-section {
+  padding: 10px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1f2937;
+}
+.calc-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.calc-line.green {
+  color: #16a34a;
+  font-weight: 600;
+}
+.net-highlight {
+  background-color: #FADBD8;
+  padding: 10px 14px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  font-size: 16px;
+  color: #111827;
+  margin: 6px 0;
+}
+.net-highlight span:last-child {
+  color: #C8102E;
+}
+.calc-divider {
+  border-top: 1px solid #e5e7eb;
+  margin: 4px 0;
+}
+.promo-card {
+  margin: 8px 20px;
+  background-color: #FDF2E9;
+  border: 1px solid #F5CBA7;
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #374151;
+  line-height: 1.4;
+}
+
+/* ================= หน้า 3: CONFIRMATION ================= */
+.confirm-wrap {
+  padding: 16px 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+}
+.success-badge {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background-color: #389E3C;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+  font-weight: 700;
+  margin: 8px 0 12px;
+  box-shadow: 0 8px 18px rgba(56, 158, 60, 0.3);
+}
+.success-heading {
+  color: #2E7D32;
+  font-size: 28px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.order-code-card {
+  width: 100%;
+  background-color: #D4EDDA;
+  border: 1px solid #C3E6CB;
+  border-radius: 16px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+}
+.order-code-card .code {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+.order-code-card .status {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  margin-top: 2px;
+}
+.confirm-info-row {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  margin-bottom: 16px;
+  padding: 0 4px;
+}
+.confirm-info-row h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 4px;
+}
+.confirm-info-row p {
+  font-size: 13px;
+  color: #374151;
+  line-height: 1.5;
+}
+.confirm-cake-img {
+  width: 96px;
+  height: 80px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+.total-pink-card {
+  width: 100%;
+  background-color: #FADBD8;
+  border-radius: 18px;
+  padding: 14px;
+  margin-bottom: 16px;
+}
+.total-pink-card span {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #111827;
+}
+.total-pink-card strong {
+  font-size: 28px;
+  font-weight: 800;
+  color: #C8102E;
+}
+
+/* ปุ่มกดสีแดงด้านล่าง */
+.bottom-bar {
+  margin-top: auto;
+  padding: 12px 20px 24px;
+  width: 100%;
+  position: relative;
+}
+.btn-red {
+  width: 100%;
+  background-color: #C8102E;
+  color: #ffffff;
+  border: none;
+  padding: 14px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 6px 16px rgba(200, 16, 46, 0.28);
+}
+.btn-red:hover {
+  background-color: #9E0B22;
+}
+.btn-red:active {
+  transform: scale(0.98);
+}
+.error-text {
+  color: #C8102E;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 8px;
 }

@@ -4,6 +4,37 @@ import React, { useState } from 'react';
 import ProductCard, { Product } from '../components/ProductCard';
 import OrderSummary from '../components/OrderSummary';
 
+// ภาพ SVG เค้กเนยสดและคุกกี้เนย (ฝังในโค้ด โหลดติด 100% ทุกเครื่อง)
+const CAKE_IMAGE = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://w3.org" viewBox="0 0 200 200">
+    <rect width="200" height="200" rx="24" fill="#FFF0F3"/>
+    <ellipse cx="100" cy="158" rx="68" ry="16" fill="#E5E7EB"/>
+    <path d="M44 95 h112 v52 a12 12 0 0 1 -12 12 h-88 a12 12 0 0 1 -12 -12 z" fill="#FDE68A"/>
+    <path d="M44 95 q14 16 28 0 q14 16 28 0 q14 16 28 0 q14 16 28 0 v-12 h-112 z" fill="#FFFFFF"/>
+    <ellipse cx="100" cy="83" rx="56" ry="15" fill="#FEF3C7"/>
+    <circle cx="75" cy="78" r="10" fill="#DC2626"/>
+    <circle cx="100" cy="75" r="11" fill="#EF4444"/>
+    <circle cx="125" cy="78" r="10" fill="#DC2626"/>
+    <path d="M96 64 q6 -10 14 -6" stroke="#16A34A" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>`
+)}`;
+
+const COOKIE_IMAGE = `data:image/svg+xml;utf8,${encodeURIComponent(
+  `<svg xmlns="http://w3.org" viewBox="0 0 200 200">
+    <rect width="200" height="200" rx="24" fill="#FEF3C7"/>
+    <circle cx="78" cy="115" r="38" fill="#D97706"/>
+    <circle cx="78" cy="115" r="32" fill="#F59E0B"/>
+    <circle cx="66" cy="105" r="4" fill="#78350F"/>
+    <circle cx="88" cy="102" r="5" fill="#78350F"/>
+    <circle cx="75" cy="126" r="4.5" fill="#78350F"/>
+    <circle cx="126" cy="100" r="38" fill="#B45309"/>
+    <circle cx="126" cy="100" r="32" fill="#FBBF24"/>
+    <circle cx="115" cy="90" r="4.5" fill="#78350F"/>
+    <circle cx="136" cy="94" r="4" fill="#78350F"/>
+    <circle cx="124" cy="112" r="5" fill="#78350F"/>
+  </svg>`
+)}`;
+
 const INITIAL_PRODUCTS: Product[] = [
   {
     id: 'cake',
@@ -11,7 +42,7 @@ const INITIAL_PRODUCTS: Product[] = [
     price: 250,
     unit: 'ชิ้น',
     qty: 2,
-    image: 'https://unsplash.com',
+    image: CAKE_IMAGE,
   },
   {
     id: 'cookie',
@@ -19,7 +50,7 @@ const INITIAL_PRODUCTS: Product[] = [
     price: 120,
     unit: 'กล่อง',
     qty: 1,
-    image: 'https://unsplash.com',
+    image: COOKIE_IMAGE,
   },
 ];
 
@@ -62,48 +93,34 @@ export default function HomePage() {
   const formattedOrderId = `NYT2026${String(orderNumber).padStart(3, '0')}`;
 
   return (
-    /* เฟรมมือถือขนาด 390x844 px */
-    <main className="w-[390px] h-[844px] bg-[#FFFDF9] rounded-[42px] border-[10px] border-gray-900 shadow-2xl overflow-hidden flex flex-col relative">
+    <main className="phone-frame">
       {/* Status Bar */}
-      <div
-        className={`h-9 px-6 pt-2 flex justify-between items-center text-xs font-bold shrink-0 ${
-          screen === 2 ? 'bg-[#C8102E] text-white' : 'text-gray-900'
-        }`}
-      >
+      <div className={`status-bar ${screen === 2 ? 'red' : ''}`}>
         <span>9:41</span>
-        <div className="flex items-center gap-1.5 text-[11px]">
-          <span>•••</span>
-          <span>WiFi</span>
-          <span>🔋</span>
-        </div>
+        <span>📶 📡 🔋</span>
       </div>
 
       {/* ================= หน้า 1: ORDER FORM ================= */}
       {screen === 1 && (
-        <div className="flex flex-col flex-1 overflow-y-auto relative">
-          {/* Header ปีใหม่ */}
-          <div className="text-center pt-3 pb-2 px-5 relative">
-            <span className="absolute left-3 top-2 text-2xl opacity-80">🎄</span>
-            <span className="absolute right-3 top-4 text-3xl opacity-80">🎄</span>
-            <div className="text-xl mb-0.5">🎅</div>
-            <h1 className="text-[26px] font-extrabold text-[#C8102E] leading-tight tracking-tight">
+        <div className="screen-scroll">
+          <div className="s1-header">
+            <span style={{ position: 'absolute', left: 16, top: 10, fontSize: 26 }}>🎄</span>
+            <span style={{ position: 'absolute', right: 16, top: 16, fontSize: 30 }}>🎄</span>
+            <div style={{ fontSize: 22, marginBottom: 2 }}>🎅</div>
+            <h1 className="s1-title">
               STVC
               <br />
               New Year Treats
             </h1>
-            <p className="text-[11px] font-medium text-gray-700 mt-1">
-              Sweet New Year, Happy Together <span className="text-[#C8102E]">❤️</span>
-            </p>
+            <p className="s1-sub">Sweet New Year, Happy Together ❤️</p>
           </div>
 
-          {/* แถบหัวข้อสีแดง */}
-          <div className="bg-[#C8102E] text-white mx-5 my-2 px-4 py-2.5 rounded-2xl font-bold text-base flex items-center gap-2.5 shadow-sm">
-            <span className="bg-white/20 p-1 rounded-lg text-sm">🧁</span>
+          <div className="red-banner">
+            <span>🧁</span>
             <span>เลือกสินค้าของเรา</span>
           </div>
 
-          {/* รายการสินค้า */}
-          <div className="px-5 space-y-3 mt-1">
+          <div className="product-list">
             {products.map((product) => (
               <ProductCard
                 key={product.id}
@@ -113,51 +130,49 @@ export default function HomePage() {
             ))}
           </div>
 
-          {/* วิธีรับสินค้า */}
-          <div className="px-5 mt-5">
-            <h4 className="font-bold text-sm text-gray-900 mb-2.5 flex items-center gap-1.5">
-              <span>🚚</span> วิธีรับสินค้า
-            </h4>
-            <div className="flex items-center justify-between px-1 text-sm">
-              <label className="flex items-center gap-2 cursor-pointer font-medium text-gray-800">
+          <div className="delivery-section">
+            <div className="delivery-heading">🚚 วิธีรับสินค้า</div>
+            <div className="delivery-row">
+              <label className="radio-option">
                 <input
                   type="radio"
                   name="delivery"
                   checked={deliveryMethod === 'pickup'}
                   onChange={() => setDeliveryMethod('pickup')}
-                  className="accent-[#C8102E] w-4 h-4 cursor-pointer"
                 />
                 รับที่จุดจำหน่าย
               </label>
 
-              <label className="flex items-center gap-2 cursor-pointer font-medium text-gray-800">
+              <label className="radio-option">
                 <input
                   type="radio"
                   name="delivery"
                   checked={deliveryMethod === 'delivery'}
                   onChange={() => setDeliveryMethod('delivery')}
-                  className="accent-[#C8102E] w-4 h-4 cursor-pointer"
                 />
-                จัดส่ง <span className="text-lg">🚚</span>
+                จัดส่ง 🚚
               </label>
             </div>
           </div>
 
-          {/* ปุ่มถัดไป + ของขวัญตกแต่งมุมขวาล่าง */}
-          <div className="mt-auto p-5 pb-7 relative">
-            {error && (
-              <p className="text-center text-xs text-[#C8102E] font-semibold mb-2">
-                {error}
-              </p>
-            )}
+          <div className="bottom-bar">
+            {error && <div className="error-text">{error}</div>}
             <button
+              className="btn-red"
+              style={{ width: '82%' }}
               onClick={handleNextToSummary}
-              className="w-[82%] bg-[#C8102E] hover:bg-[#9E0B22] text-white py-3.5 rounded-2xl font-bold text-base shadow-md flex items-center justify-center gap-2 active:scale-98 transition cursor-pointer"
             >
-              <span>ถัดไป</span>
-              <span>➔</span>
+              ถัดไป ➔
             </button>
-            <span className="absolute right-3 bottom-4 text-4xl pointer-events-none">
+            <span
+              style={{
+                position: 'absolute',
+                right: 16,
+                bottom: 20,
+                fontSize: 40,
+                pointerEvents: 'none',
+              }}
+            >
               🎁
             </span>
           </div>
@@ -166,50 +181,33 @@ export default function HomePage() {
 
       {/* ================= หน้า 2: SUMMARY & PAYMENT ================= */}
       {screen === 2 && (
-        <div className="flex-1 overflow-hidden">
-          <OrderSummary
-            products={products}
-            deliveryMethod={deliveryMethod}
-            onBack={() => setScreen(1)}
-            onHome={handleResetHome}
-            onConfirm={handleConfirmOrder}
-          />
-        </div>
+        <OrderSummary
+          products={products}
+          deliveryMethod={deliveryMethod}
+          onBack={() => setScreen(1)}
+          onHome={handleResetHome}
+          onConfirm={handleConfirmOrder}
+        />
       )}
 
       {/* ================= หน้า 3: CONFIRMATION ================= */}
       {screen === 3 && (
-        <div className="flex flex-col flex-1 p-5 text-center items-center overflow-y-auto relative">
-          {/* ลูกโป่งตกแต่งด้านบน */}
-          <span className="absolute left-4 top-2 text-3xl opacity-85">🎈</span>
-          <span className="absolute right-4 top-2 text-3xl opacity-85">🎈</span>
+        <div className="screen-scroll">
+          <div className="confirm-wrap">
+            <span style={{ position: 'absolute', left: 16, top: 8, fontSize: 30 }}>🎈</span>
+            <span style={{ position: 'absolute', right: 16, top: 8, fontSize: 30 }}>🎈</span>
 
-          {/* วงกลมเครื่องหมายถูกสีเขียว */}
-          <div className="w-20 h-20 rounded-full bg-[#389E3C] text-white flex items-center justify-center text-4xl font-bold shadow-md mt-2 mb-3">
-            ✓
-          </div>
+            <div className="success-badge">✓</div>
+            <h2 className="success-heading">สั่งซื้อสำเร็จ!</h2>
 
-          <h2 className="text-[28px] font-extrabold text-[#2E7D32] mb-3">
-            สั่งซื้อสำเร็จ!
-          </h2>
-
-          {/* กล่องรหัสคำสั่งซื้อสีเขียวอ่อน */}
-          <div className="w-full bg-[#D4EDDA] border border-[#C3E6CB] rounded-2xl py-3 px-4 mb-4">
-            <div className="font-bold text-gray-900 text-base">
-              รหัสคำสั่งซื้อ : {formattedOrderId}
+            <div className="order-code-card">
+              <div className="code">รหัสคำสั่งซื้อ : {formattedOrderId}</div>
+              <div className="status">สถานะ : รอการยืนยัน</div>
             </div>
-            <div className="text-xs font-medium text-gray-700 mt-0.5">
-              สถานะ : รอการยืนยัน
-            </div>
-          </div>
 
-          {/* รายละเอียดสินค้า + รูปเค้ก */}
-          <div className="w-full flex items-center justify-between px-1 mb-4 text-left">
-            <div>
-              <h4 className="font-bold text-sm text-gray-900 mb-1">
-                รายละเอียดสินค้า
-              </h4>
-              <div className="text-xs text-gray-800 space-y-0.5 font-medium">
+            <div className="confirm-info-row">
+              <div>
+                <h4>รายละเอียดสินค้า</h4>
                 {products
                   .filter((p) => p.qty > 0)
                   .map((p) => (
@@ -217,42 +215,41 @@ export default function HomePage() {
                       {p.name} {p.qty} {p.unit}
                     </p>
                   ))}
-                <p className="text-[11px] text-gray-500 pt-1">
+                <p style={{ fontSize: 12, color: '#6b7280', marginTop: 4 }}>
                   ({deliveryMethod === 'pickup' ? 'รับที่จุดจำหน่าย' : 'จัดส่ง +50 บาท'})
                 </p>
               </div>
+              <img src={CAKE_IMAGE} alt="เค้กเนยสด" className="confirm-cake-img" />
             </div>
-            <img
-              src="https://unsplash.com"
-              alt="Cake"
-              className="w-24 h-20 rounded-2xl object-cover shadow-sm"
-            />
-          </div>
 
-          {/* กล่องยอดชำระทั้งหมดสีชมพูอ่อน */}
-          <div className="w-full bg-[#FADBD8] rounded-2xl py-3.5 px-4 mb-4">
-            <span className="text-xs font-bold text-gray-900 block">
-              ยอดชำระทั้งหมด
-            </span>
-            <strong className="text-[26px] font-extrabold text-[#C8102E]">
-              {finalTotal.toLocaleString()} บาท
-            </strong>
-          </div>
+            <div className="total-pink-card">
+              <span>ยอดชำระทั้งหมด</span>
+              <strong>{finalTotal.toLocaleString()} บาท</strong>
+            </div>
 
-          {/* ปุ่มกลับหน้าหลัก + ตุ๊กตาหิมะตกแต่ง */}
-          <div className="mt-auto w-full pb-2 relative flex items-center justify-center">
-            <span className="absolute left-0 bottom-0 text-3xl pointer-events-none">
-              🎄
-            </span>
-            <button
-              onClick={handleResetHome}
-              className="w-[75%] bg-[#C8102E] hover:bg-[#9E0B22] text-white py-3.5 rounded-2xl font-bold text-base shadow-md flex items-center justify-center gap-2 active:scale-98 transition cursor-pointer z-10"
+            <div
+              className="bottom-bar"
+              style={{
+                padding: '0 0 8px',
+                display: 'flex',
+                justifyContent: 'center',
+                alignItems: 'center',
+              }}
             >
-              <span>🏠</span> กลับหน้าหลัก
-            </button>
-            <span className="absolute right-0 bottom-0 text-4xl pointer-events-none">
-              ⛄
-            </span>
+              <span style={{ position: 'absolute', left: 0, bottom: 0, fontSize: 32 }}>
+                🎄
+              </span>
+              <button
+                className="btn-red"
+                style={{ width: '74%' }}
+                onClick={handleResetHome}
+              >
+                🏠 กลับหน้าหลัก
+              </button>
+              <span style={{ position: 'absolute', right: 0, bottom: 0, fontSize: 38 }}>
+                ⛄
+              </span>
+            </div>
           </div>
         </div>
       )}
