@@ -1,21 +1,21 @@
-
-import type { Metadata } from "next";
-import "./globals.css";
+import type { Metadata } from 'next';
+import './globals.css';
 
 export const metadata: Metadata = {
-  title: "STVC New Year Treats",
-  description:
-    "ระบบสั่งจองเบเกอรี่เทศกาลปีใหม่",
+  title: 'STVC New Year Treats Mobile',
+  description: 'Sweet New Year, Happy Together - ระบบสั่งจองเบเกอรี่เทศกาลปีใหม่',
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="th">
-      <body>{children}</body>
+      <body className="min-h-screen flex items-center justify-center bg-gray-200 p-4">
+        {children}
+      </body>
     </html>
   );
 }
